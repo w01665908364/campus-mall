@@ -1,0 +1,25 @@
+# 编译文件
+*.class
+*.jar
+*.war
+
+# Maven
+target/
+
+# IDE
+.idea/
+*.iws
+*.iml
+*.ipr
+out/
+
+# 操作系统
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# 日志
+*.log
+
+# 敏感配置（按需取消注释）
+# application-prod.yml

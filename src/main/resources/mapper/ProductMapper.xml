@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.campus.mall.mapper.ProductMapper">
+
+    <resultMap id="BaseResultMap" type="com.campus.mall.entity.Product">
+        <id column="id" property="id"/>
+        <result column="name" property="name"/>
+        <result column="product_no" property="productNo"/>
+        <result column="category_id" property="categoryId"/>
+        <result column="images" property="images"/>
+        <result column="cover_image" property="coverImage"/>
+        <result column="detail" property="detail"/>
+        <result column="description" property="description"/>
+        <result column="specs" property="specs"/>
+        <result column="original_price" property="originalPrice"/>
+        <result column="price" property="price"/>
+        <result column="stock" property="stock"/>
+        <result column="sales" property="sales"/>
+        <result column="unit" property="unit"/>
+        <result column="tags" property="tags"/>
+        <result column="sort" property="sort"/>
+        <result column="status" property="status"/>
+        <result column="deleted" property="deleted"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <select id="selectProductPage" resultMap="BaseResultMap">
+        SELECT * FROM tb_product
+        WHERE deleted = 0
+        <if test="params.keyword != null and params.keyword != ''">
+            AND (name LIKE CONCAT('%', #{params.keyword}, '%') 
+                 OR description LIKE CONCAT('%', #{params.keyword}, '%'))
+        </if>
+        <if test="params.categoryId != null">
+            AND category_id = #{params.categoryId}
+        </if>
+        <if test="params.status != null">
+            AND status = #{params.status}
+        </if>
+        ORDER BY 
+            <choose>
+                <when test="params.sortBy == 'price'">price</when>
+                <when test="params.sortBy == 'sales'">sales</when>
+                <when test="params.sortBy == 'createTime'">create_time</when>
+                <otherwise>sort</otherwise>
+            </choose>
+            <choose>
+                <when test="params.sortOrder == 'asc'">ASC</when>
+                <otherwise>DESC</otherwise>
+            </choose>
+    </select>
+
+</mapper>

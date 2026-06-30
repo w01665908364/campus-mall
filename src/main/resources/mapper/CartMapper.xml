@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.campus.mall.mapper.CartMapper">
+
+    <resultMap id="BaseResultMap" type="com.campus.mall.entity.Cart">
+        <id column="id" property="id"/>
+        <result column="user_id" property="userId"/>
+        <result column="product_id" property="productId"/>
+        <result column="sku_id" property="skuId"/>
+        <result column="quantity" property="quantity"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <select id="selectByUserId" resultMap="BaseResultMap">
+        SELECT c.*, p.name as product_name, p.cover_image, p.price
+        FROM tb_cart c
+        LEFT JOIN tb_product p ON c.product_id = p.id
+        WHERE c.user_id = #{userId}
+        AND c.deleted = 0
+        ORDER BY c.update_time DESC
+    </select>
+
+</mapper>
